@@ -1,0 +1,50 @@
+<title>Nayra Soins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{
+  colors:Object.fromEntries(['bg','surface','soft','line','fg','muted','argile','argile-deep','creme','oasis','sable','nuit'].map(k=>[k,`rgb(var(--${k}) / <alpha-value>)`])),
+  fontFamily:{display:['Marcellus','Times New Roman','serif'],sans:['Manrope','system-ui','-apple-system','Segoe UI','sans-serif'],ar:['Noto Naskh Arabic','Amiri','serif']}
+}}};
+</script>
+<style>
+/* Concept: la peau en pleine lumière. Hero argile avec halo, bandes crème et oasis, produits flottants. Jetons: voir DESIGN_SYSTEM.md */
+:root{
+  --bg:247 242 231;--surface:255 255 255;--soft:239 230 210;--line:226 216 196;--fg:42 23 16;--muted:105 86 75;
+  --argile:184 78 46;--argile-deep:155 63 35;--creme:240 235 216;--oasis:6 75 34;--sable:200 174 148;--nuit:30 20 16;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:rgb(var(--bg));color:rgb(var(--fg));font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgb(var(--bg));z-index:60}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Marcellus','Times New Roman',serif;font-weight:400;text-wrap:balance}
+:focus-visible{outline:3px solid #E8A24A;outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+.hero-glow{background:radial-gradient(520px circle at var(--mx,72%) var(--my,38%),rgba(255,214,160,.55),transparent 62%)}
+.logo-in{animation:logoIn 1.5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes logoIn{from{clip-path:inset(0 0 100% 0);transform:translateY(18px)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.bob{animation:bob 6s ease-in-out infinite}
+.rv{transform:translateY(22px);transition:transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{transform:none}
+.pop{animation:rise .45s both}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.card-lift{transition:transform .25s ease-out,box-shadow .4s;will-change:transform}
+.card-lift:hover{box-shadow:0 24px 50px -26px rgba(60,20,8,.5)}
+.d3{transform-origin:50% 100%;will-change:transform}
+.pack svg{filter:drop-shadow(0 14px 14px rgba(40,15,5,.24));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card-lift:hover .pack svg{transform:translateY(-8px) rotate(-2deg) scale(1.04)}
+input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{transform:none}html{scroll-behavior:auto}}
+</style>
