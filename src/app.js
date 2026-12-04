@@ -106,7 +106,7 @@ const PH='nayra.ma';
 /* ---------- petits composants ---------- */
 const mag=e=>{if(e.pointerType==='touch')return;const el=e.currentTarget,r=el.getBoundingClientRect();el.style.transform=`translate(${(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)}px,${(((e.clientY-r.top)/r.height-.5)*10).toFixed(1)}px)`};
 const unmag=e=>{e.currentTarget.style.transform=''};
-const Btn=({v='main',className='',...p})=>h('button',{onPointerMove:mag,onPointerLeave:unmag,...p,className:`inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full font-bold text-base transition active:scale-[.97] ${{main:'bg-argile-deep text-creme hover:brightness-110',light:'bg-creme text-argile-deep hover:bg-white',ghost:'border-2 border-current hover:bg-fg hover:text-bg',ghostw:'border-2 border-white/80 text-white hover:bg-white hover:text-argile-deep'}[v]} ${className}`});
+const Btn=({v='main',className='',...p})=>h('button',{onPointerMove:mag,onPointerLeave:unmag,...p,className:`inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full font-bold text-base transition active:scale-[.97] ${{main:'bg-btn text-creme hover:brightness-110',light:'bg-creme text-btn hover:bg-white',ghost:'border-2 border-current hover:bg-fg hover:text-bg',ghostw:'border-2 border-white/80 text-white hover:bg-white hover:text-btn'}[v]} ${className}`});
 const Chip=({on,children,...p})=>h('button',{...p,'aria-pressed':on,className:`min-h-[44px] px-4 rounded-full border-2 font-semibold text-[15px] transition ${on?'bg-fg text-bg border-fg':'border-line bg-surface hover:border-fg'}`},children);
 const H2=({children,className=''})=>h('h2',{className:`text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.05] ${className}`},children);
 function useDepth(){useEffect(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0;const upd=()=>{raf=0;const vh=innerHeight;document.querySelectorAll('.d3').forEach(el=>{const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));el.style.transform=p>=1?'':`perspective(1300px) rotateX(${((1-p)*16).toFixed(1)}deg) translateY(${((1-p)*50).toFixed(0)}px) scale(${(.93+.07*p).toFixed(3)})`})};const on=()=>{if(!raf)raf=requestAnimationFrame(upd)};upd();addEventListener('scroll',on,{passive:true});addEventListener('resize',on);return()=>{removeEventListener('scroll',on);removeEventListener('resize',on)}},[])}
@@ -119,7 +119,8 @@ function Header({count,onCart}){
     h('div',{className:'wrap flex items-center gap-4 h-[68px]'},
       h('a',{href:'#top',className:'flex items-center gap-2 text-argile-deep min-h-[44px]','aria-label':'Nayra, haut de page'},h(Logo,{k:'mark',style:{height:36}}),h(Logo,{k:'word',style:{height:14}})),
       h('nav',{className:'hidden lg:flex gap-7 ml-auto text-[15px] font-semibold text-muted','aria-label':'Navigation principale'},links.map(l=>h('a',{key:l[0],href:l[0],className:'hover:text-fg min-h-[44px] min-w-[44px] px-1 justify-center inline-flex items-center'},l[1]))),
-      h('button',{onClick:onCart,className:'ml-auto lg:ml-4 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-fg text-bg pl-5 pr-3 font-bold','aria-label':`Ouvrir le panier, ${count} article${count>1?'s':''}`},'Panier',h('span',{className:'num grid place-items-center min-w-[28px] h-7 rounded-full bg-argile text-white text-sm px-2'},count))));
+      h('button',{onClick:onCart,className:'ml-auto lg:ml-4 min-h-[44px] inline-flex items-center gap-2 rounded-full bg-fg text-bg pl-5 pr-3 font-bold','aria-label':`Ouvrir le panier, ${count} article${count>1?'s':''}`},'Panier',h('span',{className:'num grid place-items-center min-w-[28px] h-7 rounded-full bg-argile text-white text-sm px-2'},count))),
+    h('nav',{className:'lg:hidden border-t border-line navscroll overflow-x-auto','aria-label':'Navigation mobile'},h('div',{className:'wrap flex gap-1 whitespace-nowrap'},links.map(l=>h('a',{key:l[0],href:l[0],className:'min-h-[44px] px-3 inline-flex items-center text-[15px] font-semibold text-muted hover:text-fg'},l[1])))));
 }
 
 /* ---------- hero ---------- */
@@ -133,7 +134,7 @@ function Hero({onShop,onQuiz,onOpen}){
     h('div',{className:'absolute -right-[18%] -top-[30%] w-[70%] aspect-square rounded-full border border-creme/25 -z-10','aria-hidden':true,style:{boxShadow:'0 0 0 60px rgba(240,235,216,.05),0 0 0 140px rgba(240,235,216,.04)',animation:'spin 60s linear infinite'}}),
     h('div',{className:'wrap grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-center pb-20 lg:pb-28'},
       h('div',{className:'min-w-0'},
-        h(Logo,{k:'full',className:'logo-in w-[150px] mb-8'}),
+        h(Logo,{k:'full',className:'logo-in w-[92px] sm:w-[150px] mb-5 sm:mb-8'}),
         h('h1',{className:'font-display text-[clamp(2.7rem,7.4vw,5.8rem)] leading-[.96]'},'La peau en pleine lumière.'),
         h('p',{className:'mt-6 text-white text-[19px] max-w-[46ch]'},'Des soins aux huiles et aux fleurs que l’on connaît, pensés pour une routine de cinq minutes. Vous les recevez chez vous, et vous payez à la livraison.'),
         h('div',{className:'mt-8 flex flex-wrap gap-3'},h(Btn,{v:'light',onClick:onShop},'Découvrir la gamme'),h(Btn,{v:'ghostw',onClick:onQuiz},'Trouver mon soin en 20 secondes')),
@@ -150,7 +151,7 @@ function Hero({onShop,onQuiz,onOpen}){
 /* ---------- réassurance ---------- */
 function Trust(){
   const t=[['Livraison partout au Maroc','En 24 à 72 h, offerte dès '+money(FREE)],['Paiement à la livraison','Vous payez quand vous recevez le colis'],['30 jours pour essayer','Un soin ne vous convient pas ? On vous rembourse'],['Formules vegan','Sans parabènes, sans sulfates']];
-  return h('section',{'aria-label':'Nos engagements',className:'bg-creme text-nuit'},h('div',{className:'wrap grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-8'},t.map(x=>h('div',{key:x[0]},h('div',{className:'font-display text-xl text-oasis'},x[0]),h('p',{className:'text-[15px] text-nuit/80'},x[1])))));
+  return h('section',{'aria-label':'Nos engagements',className:'bg-creme text-nuit'},h('div',{className:'wrap grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-8'},t.map(x=>h('div',{key:x[0]},h('div',{className:'font-display text-xl text-oasis-ink'},x[0]),h('p',{className:'text-[15px] text-nuit/80'},x[1])))));
 }
 
 /* ---------- gamme ---------- */
@@ -158,10 +159,10 @@ function Card({p,onOpen,onAdd}){
   const tilt=e=>{if(e.pointerType==='touch')return;const el=e.currentTarget,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*11).toFixed(2)}deg) translateY(-6px)`;el.style.setProperty('--gx',((x+.5)*100)+'%');el.style.setProperty('--gy',((y+.5)*100)+'%')};
   return h('article',{onPointerMove:tilt,onPointerLeave:e=>{e.currentTarget.style.transform=''},className:'group card-lift rv relative bg-surface rounded-2xl p-2.5 sm:p-3 flex flex-col',style:{transformStyle:'preserve-3d'}},
     h('div',{'aria-hidden':true,className:'pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10',style:{background:'radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.38),transparent 55%)'}}),
-    h('button',{onClick:()=>onOpen(p.id,true),className:'absolute left-4 top-4 z-20 min-h-[44px] px-3.5 rounded-full bg-white/90 text-nuit text-[14px] font-bold shadow-md hover:bg-white','aria-label':`Voir ${p.name} en 3D`},'Voir en 3D'),
+    h('button',{onClick:()=>onOpen(p.id,true),className:'absolute left-3.5 top-3.5 z-20 min-h-[44px] min-w-[44px] grid place-items-center px-3 rounded-full bg-white/90 text-nuit text-[14px] font-bold shadow-md hover:bg-white','aria-label':`Voir ${p.name} en 3D`},h('span',{className:'sm:hidden'},'3D'),h('span',{className:'hidden sm:inline'},'Voir en 3D')),
     h('button',{onClick:()=>onOpen(p.id),className:'relative rounded-xl aspect-square overflow-hidden block w-full','aria-label':`Voir ${p.name}`,style:{background:p.bg}},h(ProductPhoto,{pid:p.id,ca:1,sizes:'(min-width:1024px) 280px, 50vw',hover:true})),
     h('div',{className:'p-1.5 sm:p-3 pb-1 sm:pb-2 flex-1 flex flex-col gap-1'},
-      h('span',{className:'text-[14px] font-semibold text-oasis'},p.tag),
+      h('span',{className:'text-[14px] font-semibold text-oasis-ink'},p.tag),
       h('h3',{className:'text-[22px] sm:text-[26px] leading-tight'},p.name),
       h('p',{className:'text-[15px] text-muted flex-1'},p.short),
       h('div',{className:'flex flex-col sm:flex-row lg:flex-col sm:items-end lg:items-stretch justify-between gap-2 mt-3'},
@@ -188,18 +189,19 @@ function Gamme({onOpen,onAdd}){
 function Modal({id,v3d,onClose,onAdd}){
   const [view,setView]=useState(v3d&&webgl()?'3d':'photo');
   const p=byId(id),[v,setV]=useState(0),[tab,setTab]=useState(0),[ing,setIng]=useState(0),ref=useRef(null);
-  useEffect(()=>{const k=e=>{if(e.key==='Escape')onClose()};addEventListener('keydown',k);document.body.style.overflow='hidden';ref.current&&ref.current.focus();return()=>{removeEventListener('keydown',k);document.body.style.overflow=''}},[]);
+  const dlg=useRef(null);
+  useEffect(()=>{const prev=document.activeElement;const k=e=>{if(e.key==='Escape'){onClose();return}if(e.key!=='Tab'||!dlg.current)return;const f=[...dlg.current.querySelectorAll('button:not([disabled]),a[href],input,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}};addEventListener('keydown',k);document.body.style.overflow='hidden';ref.current&&ref.current.focus();return()=>{removeEventListener('keydown',k);document.body.style.overflow='';prev&&prev.focus&&prev.focus()}},[]);
   const T=['Actifs','Texture','Utilisation'];
   return h('div',{className:'fixed inset-0 z-[80] grid place-items-center p-3 sm:p-6',role:'dialog','aria-modal':true,'aria-label':p.name},
     h('div',{className:'absolute inset-0 bg-nuit/60',onClick:onClose}),
-    h('div',{className:'pop relative bg-bg rounded-[28px] w-full max-w-[920px] max-h-[92vh] overflow-auto grid md:grid-cols-2'},
+    h('div',{ref:dlg,className:'pop relative bg-bg rounded-[28px] w-full max-w-[920px] max-h-[92vh] overflow-auto grid md:grid-cols-2'},
       h('button',{ref,onClick:onClose,className:'absolute right-3 top-3 z-10 w-11 h-11 rounded-full bg-soft text-2xl leading-none','aria-label':'Fermer'},'×'),
       h('div',{className:'relative w-full h-[72vw] max-h-[420px] md:max-h-none md:h-auto md:min-h-[460px] overflow-hidden',style:{background:p.bg}},
         view==='3d'?h(Viewer3D,{key:id,mode:'single',items:[{kind:id,th:p.th,pos:[0,0,0]}],label:p.name+' en 3D. Glissez pour faire tourner.'}):h(React.Fragment,null,h('div',{className:'md:hidden'},h(ProductPhoto,{pid:p.id,ca:1.75,sizes:'100vw',v:':m'})),h('div',{className:'hidden md:block'},h(ProductPhoto,{pid:p.id,ca:.75,sizes:'460px',v:':m'}))),
         webgl()&&h('div',{role:'group','aria-label':'Affichage',className:'absolute left-3 bottom-3 z-10 flex gap-1 rounded-full bg-white/90 p-1 shadow-md'},[['photo','Photo'],['3d','3D']].map(x=>h('button',{key:x[0],'aria-pressed':view===x[0],onClick:()=>setView(x[0]),className:`min-h-[44px] min-w-[64px] px-4 rounded-full font-bold text-[15px] text-nuit ${view===x[0]?'bg-argile-deep !text-creme':''}`},x[1]))),
         view==='3d'&&h('p',{className:'absolute right-3 bottom-4 z-10 text-[14px] font-semibold text-nuit/80 pointer-events-none'},'Glissez pour tourner')),
       h('div',{className:'p-6 sm:p-8 grid gap-4 content-start'},
-        h('div',null,h('span',{className:'text-[14px] font-semibold text-oasis'},p.tag+' · '+p.skin),h('h3',{className:'text-[34px] leading-tight mt-1'},p.name),h('p',{className:'text-muted mt-2'},p.blurb)),
+        h('div',null,h('span',{className:'text-[14px] font-semibold text-oasis-ink'},p.tag+' · '+p.skin),h('h3',{className:'text-[34px] leading-tight mt-1'},p.name),h('p',{className:'text-muted mt-2'},p.blurb)),
         p.vars.length>1&&h('div',{role:'radiogroup','aria-label':'Choix',className:'flex flex-wrap gap-2'},p.vars.map((x,k)=>h('button',{key:k,role:'radio','aria-checked':k===v,onClick:()=>setV(k),className:`min-h-[44px] px-4 rounded-full border-2 font-semibold ${k===v?'bg-fg text-bg border-fg':'border-line bg-surface'}`},x[0]))),
         h('div',null,h('div',{role:'tablist',className:'flex border-b border-line'},T.map((t,k)=>h('button',{key:t,role:'tab','aria-selected':k===tab,onClick:()=>setTab(k),className:`min-h-[44px] px-4 font-semibold -mb-px border-b-2 ${k===tab?'border-argile text-fg':'border-transparent text-muted'}`},t))),
           h('div',{className:'pt-4 min-h-[130px] pop',key:tab},tab===0?h('div',null,h('div',{className:'flex flex-wrap gap-2'},p.ing.map((x,k)=>h('button',{key:k,onClick:()=>setIng(k),onMouseEnter:()=>setIng(k),'aria-pressed':k===ing,className:`min-h-[44px] px-4 rounded-full border-2 text-[15px] font-semibold ${k===ing?'bg-oasis text-creme border-oasis':'border-line bg-surface'}`},x[0]))),h('p',{className:'mt-3 text-[16px]',role:'status'},p.ing[ing][1])):h('p',null,tab===1?p.texture:p.how))),
@@ -238,7 +240,7 @@ function Ritual({onOpen}){
   const RP=[{id:'p15',fy:.5,alt:'Femme enveloppée dans une serviette, masque sur le visage, une tasse chaude à la main'},{id:'u28',fy:.42,alt:'Huile versée au compte-gouttes sur le poignet'},{id:'n-creamwoman',fy:.38,alt:'Femme au turban de bain tenant le pot de Crème hydratante Nayra, une trace de crème sur la joue'}];
   return h('section',{id:'rituel',className:'bg-soft py-20 lg:py-28'},h('div',{className:'wrap'},
     h('div',{className:'flex flex-wrap items-end justify-between gap-4 mb-8 rv'},h(H2,null,'Un rituel en trois gestes.'),h('p',{className:'text-muted max-w-[40ch]'},'Moins de cinq minutes, matin ou soir. Touchez une étape.')),
-    h('div',{className:'grid md:grid-cols-3 gap-3 rv'},S.map((x,k)=>h('button',{key:k,'aria-pressed':k===s,onClick:()=>setS(k),className:`text-left rounded-2xl p-6 border-2 transition min-h-[150px] ${k===s?'bg-surface border-fg -translate-y-1.5 shadow-xl':'bg-surface/70 border-transparent hover:border-line'}`},h('span',{className:'text-[14px] text-muted'},x[0]),h('span',{className:'block font-display text-[30px] leading-tight mt-1'},x[1]),h('span',{className:'text-[15px] text-oasis font-semibold'},byId(x[2]).name)))),
+    h('div',{className:'grid md:grid-cols-3 gap-3 rv'},S.map((x,k)=>h('button',{key:k,'aria-pressed':k===s,onClick:()=>setS(k),className:`text-left rounded-2xl p-6 border-2 transition min-h-[150px] ${k===s?'bg-surface border-fg -translate-y-1.5 shadow-xl':'bg-surface/70 border-transparent hover:border-line'}`},h('span',{className:'text-[14px] text-muted'},x[0]),h('span',{className:'block font-display text-[30px] leading-tight mt-1'},x[1]),h('span',{className:'text-[15px] text-oasis-ink font-semibold'},byId(x[2]).name)))),
     h('div',{className:'mt-5 h-2 rounded-full bg-line overflow-hidden','aria-hidden':true},h('div',{className:'h-full bg-gradient-to-r from-[#FFB347] to-argile transition-all duration-700',style:{width:(s+1)*33.34+'%'}})),
     h('div',{className:'mt-6 grid md:grid-cols-[1.1fr_.9fr] gap-6 items-center'},
       h('div',{className:'d3 relative aspect-[7/5] rounded-2xl overflow-hidden shadow-lg',style:{background:'#d9cdbd'}},h('div',{key:s,className:'pop absolute inset-0'},h(Photo,{id:RP[s].id,alt:RP[s].alt,ca:1.4,fx:RP[s].fx||.5,fy:RP[s].fy,sizes:'(min-width:768px) 55vw, 92vw'}))),
@@ -254,12 +256,12 @@ function Ingredients(){
     h('figure',{className:'d3 relative mx-auto w-full max-w-[440px] m-0'},
       h('div',{className:'relative aspect-[4/5] rounded-[28px] overflow-hidden shadow-xl',style:{background:'#d9cdbd'}},
         h('div',{key:i,className:'pop absolute inset-0'},h(Photo,{id:IP[i].id,alt:IP[i].alt,ca:.8,fx:IP[i].fx||.5,fy:IP[i].fy,sizes:'(min-width:1024px) 440px, 92vw'},IP[i].tag&&h(Tag,IP[i].tag))),
-        h('div',{className:'absolute left-4 bottom-4 flex items-center gap-2 rounded-full bg-creme/95 text-argile-deep pl-3 pr-4 py-2 shadow-lg','aria-hidden':true},h(Logo,{k:'mark',style:{height:26}}),h(Logo,{k:'word',style:{height:10}}))),
+        h('div',{className:'absolute left-4 bottom-4 flex items-center gap-2 rounded-full bg-creme/95 text-btn pl-3 pr-4 py-2 shadow-lg','aria-hidden':true},h(Logo,{k:'mark',style:{height:26}}),h(Logo,{k:'word',style:{height:10}}))),
       h('figcaption',{className:'text-[14px] text-muted mt-2'},'Photo d’illustration : '+I[i][0].toLowerCase()+'.')),
     h('div',{className:'rv min-w-0'},h(H2,null,'Des ingrédients que l’on reconnaît.'),
       h('p',{className:'text-muted mt-3 max-w-[52ch]'},'Le nom Nayra veut dire « lumineuse ». Le symbole réunit le profil d’une femme, une étincelle et une feuille : les actifs naturels au service de la lumière de la peau.'),
       h('div',{className:'flex flex-wrap gap-2 mt-6',role:'group','aria-label':'Ingrédients'},I.map((x,k)=>h(Chip,{key:x[0],on:k===i,onClick:()=>setI(k),onMouseEnter:()=>setI(k)},x[0]))),
-      h('div',{key:i,className:'pop mt-5 bg-surface rounded-2xl p-6',role:'status'},h('div',{className:'flex flex-wrap justify-between gap-2'},h('h3',{className:'text-[28px]'},I[i][0]),h('span',{className:'text-[15px] font-semibold text-oasis self-center'},'Origine : '+I[i][1])),h('p',{className:'mt-2 text-[17px]'},I[i][3]),h('p',{className:'mt-3 text-[15px] text-muted'},'Dans : ',h('b',{className:'text-fg'},I[i][2]))))));
+      h('div',{key:i,className:'pop mt-5 bg-surface rounded-2xl p-6',role:'status'},h('div',{className:'flex flex-wrap justify-between gap-2'},h('h3',{className:'text-[28px]'},I[i][0]),h('span',{className:'text-[15px] font-semibold text-oasis-ink self-center'},'Origine : '+I[i][1])),h('p',{className:'mt-2 text-[17px]'},I[i][3]),h('p',{className:'mt-3 text-[15px] text-muted'},'Dans : ',h('b',{className:'text-fg'},I[i][2]))))));
 }
 
 /* ---------- avis + faq ---------- */
@@ -299,11 +301,11 @@ function Drawer({open,items,onClose,setQty,onOrder}){
   const fld=(k,label,type,ph)=>h('div',{key:k},h('label',{htmlFor:'f-'+k,className:'block text-[15px] font-bold mb-1'},label),h('input',{id:'f-'+k,type,value:f[k],placeholder:ph,onChange:ev=>setF({...f,[k]:ev.target.value}),'aria-invalid':!!e[k],'aria-describedby':'e-'+k,className:`w-full min-h-[48px] rounded-xl border-2 px-4 bg-surface text-fg placeholder:text-muted ${e[k]?'border-[#B3261E]':'border-line'}`}),h('p',{id:'e-'+k,className:'text-[14px] text-[#B3261E] font-semibold min-h-[1.2em]'},e[k]||''));
   return h(React.Fragment,null,
     h('div',{className:`fixed inset-0 z-[90] bg-nuit/55 transition-opacity ${open?'opacity-100':'opacity-0 pointer-events-none'}`,onClick:onClose}),
-    h('aside',{'aria-label':'Panier','aria-hidden':!open,className:`fixed top-0 right-0 bottom-0 z-[100] w-full max-w-[440px] bg-bg shadow-2xl flex flex-col overflow-y-auto transition-transform duration-500 ${open?'translate-x-0':'translate-x-[105%]'}`,style:{padding:'calc(1.2rem + env(safe-area-inset-top,0px)) max(1.2rem,env(safe-area-inset-right,0px)) calc(1.2rem + env(safe-area-inset-bottom,0px)) 1.2rem'}},
+    h('aside',{'aria-label':'Panier','aria-hidden':!open,inert:open?undefined:'',className:`fixed top-0 right-0 bottom-0 z-[100] w-full max-w-[440px] bg-bg shadow-2xl flex flex-col overflow-y-auto transition-transform duration-500 ${open?'translate-x-0':'translate-x-[105%]'}`,style:{padding:'calc(1.2rem + env(safe-area-inset-top,0px)) max(1.2rem,env(safe-area-inset-right,0px)) calc(1.2rem + env(safe-area-inset-bottom,0px)) 1.2rem'}},
       h('div',{className:'flex items-center justify-between mb-3'},h('h2',{className:'font-display text-[32px]'},'Votre panier'),h('button',{onClick:onClose,className:'w-11 h-11 rounded-full bg-soft text-2xl leading-none','aria-label':'Fermer le panier'},'×')),
       done?h('div',{className:'pop grid gap-3 content-center flex-1 text-center'},h(Logo,{k:'mark',className:'w-16 mx-auto text-argile-deep'}),h('h3',{className:'text-[30px]'},'Merci '+done.name.split(' ')[0]+' !'),h('p',null,'Votre commande de ',h('b',{className:'num'},done.n+' article'+(done.n>1?'s':'')),' pour ',h('b',{className:'num'},money(done.total+(done.total>=FREE?0:35))),' est préparée. Nous vous appelons pour confirmer la livraison.'),h('p',{className:'text-[14px] text-muted'},'Aperçu : aucune commande réelle n’est envoyée.'),h(Btn,{onClick:()=>{setDone(null);onClose()}},'Continuer mes achats'))
       :h(React.Fragment,null,
-        h('div',{className:'text-[15px] text-muted mb-3'},left?h('span',null,'Plus que ',h('b',{className:'num text-fg'},money(left)),' pour la livraison offerte'):h('b',{className:'text-oasis'},'Livraison offerte'),h('div',{className:'h-2 rounded-full bg-line mt-2 overflow-hidden'},h('div',{className:'h-full bg-gradient-to-r from-[#FFB347] to-argile transition-all duration-500',style:{width:Math.min(100,total/FREE*100)+'%'}}))),
+        h('div',{className:'text-[15px] text-muted mb-3'},left?h('span',null,'Plus que ',h('b',{className:'num text-fg'},money(left)),' pour la livraison offerte'):h('b',{className:'text-oasis-ink'},'Livraison offerte'),h('div',{className:'h-2 rounded-full bg-line mt-2 overflow-hidden'},h('div',{className:'h-full bg-gradient-to-r from-[#FFB347] to-argile transition-all duration-500',style:{width:Math.min(100,total/FREE*100)+'%'}}))),
         h('div',{className:'grid gap-3 content-start'},items.length?items.map((l,k)=>{const p=byId(l.id);return h('div',{key:l.id+l.v,className:'grid grid-cols-[64px_1fr_auto] gap-3 items-center bg-surface rounded-xl p-2.5'},h('div',{className:'rounded-lg p-1.5',style:{background:p.bg}},h(Pack,{kind:p.id,th:p.th})),h('div',null,h('b',null,p.name),h('div',{className:'text-[14px] text-muted'},p.vars[l.v][0]),h('div',{className:'flex items-center gap-2 mt-1'},h('button',{onClick:()=>setQty(l.id,l.v,l.q-1),className:'w-9 h-9 rounded-full border border-line text-lg','aria-label':`Retirer un ${p.name}`},'−'),h('span',{className:'num font-bold w-5 text-center'},l.q),h('button',{onClick:()=>setQty(l.id,l.v,l.q+1),className:'w-9 h-9 rounded-full border border-line text-lg','aria-label':`Ajouter un ${p.name}`},'+'))),h('b',{className:'num'},money(l.q*p.vars[l.v][1])))}):h('p',{className:'text-muted text-center my-10'},'Votre panier est vide. Choisissez un soin pour commencer.')),
         items.length>0&&h('form',{onSubmit:submit,noValidate:true,className:'border-t border-line pt-3 mt-3'},h('div',{className:'flex justify-between font-bold text-[20px] mb-2'},h('span',null,'Total'),h('span',{className:'num'},money(total))),h('p',{className:'text-[14px] text-muted mb-2'},'Paiement à la livraison. '+(total>=FREE?'Livraison offerte.':'Livraison : '+money(35)+'.')),fld('name','Prénom et nom','text','Salma Benali'),fld('phone','Téléphone','tel','06 12 34 56 78'),fld('city','Ville','text','Casablanca'),h(Btn,{type:'submit',className:'w-full'},'Commander, payer à la livraison')))));
 }
@@ -321,8 +323,9 @@ function App(){
   useDepth();
   const count=cart.reduce((a,l)=>a+l.q,0);
   return h(React.Fragment,null,
+    h('a',{href:'#contenu',className:'skip'},'Aller au contenu'),
     h(Header,{count,onCart:()=>setOpen(true)}),
-    h('main',null,h(Hero,{onShop:()=>go('gamme'),onQuiz:()=>go('diagnostic'),onOpen:openModal}),h(Trust),h(Gamme,{onOpen:openModal,onAdd:add}),h(Quiz,{onAdd:add,onOpen:openModal}),h(Ritual,{onOpen:openModal}),h(Ingredients),h(Social),h(Faq),h(Final,{onAdd:add,toast})),
+    h('main',{id:'contenu'},h(Hero,{onShop:()=>go('gamme'),onQuiz:()=>go('diagnostic'),onOpen:openModal}),h(Trust),h(Gamme,{onOpen:openModal,onAdd:add}),h(Quiz,{onAdd:add,onOpen:openModal}),h(Ritual,{onOpen:openModal}),h(Ingredients),h(Social),h(Faq),h(Final,{onAdd:add,toast})),
     h(Footer),
     modal&&h(Modal,{id:modal,v3d:m3d,key:modal+m3d,onClose:()=>setModal(null),onAdd:add}),
     h(Drawer,{open,items:cart,onClose:()=>setOpen(false),setQty,onOrder:()=>setCart([])}),

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 for(const [n,w,h] of [['390',390,844],['1440',1440,900]]){
   const p=await b.newPage({viewport:{width:w,height:h}});await require('./route')(p);
   const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
-  await p.goto('file://'+process.cwd()+'/index.html');await p.waitForTimeout(1500);
+  await p.goto(process.env.NAYRA_URL||('file://'+process.cwd()+'/index.html'));await p.waitForTimeout(1500);
   await p.evaluate(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')));
   const ok=(c,m)=>console.log(n,c?'PASS':'FAIL',m);
   // filtre
@@ -11,7 +11,7 @@ for(const [n,w,h] of [['390',390,844],['1440',1440,900]]){
   ok(await p.locator('#gamme article').count()===1,'filtre Lèvres = 1 carte');
   await p.click('button:has-text("Tous")');
   // modale
-  await p.click('button[aria-label="Voir Sérum Aura"]');await p.waitForTimeout(500);
+  await p.click('#gamme button[aria-label="Voir Sérum Aura"]');await p.waitForTimeout(500);
   ok(await p.locator('[role=dialog]').isVisible(),'modale produit ouverte');
   await p.click('[role=tab]:has-text("Utilisation")');await p.waitForTimeout(200);
   await p.click('button[role=radio]:has-text("50 ml")');

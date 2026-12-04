@@ -6,20 +6,22 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script>
 tailwind.config={theme:{extend:{
-  colors:Object.fromEntries(['bg','surface','soft','line','fg','muted','argile','argile-deep','creme','oasis','sable','nuit'].map(k=>[k,`rgb(var(--${k}) / <alpha-value>)`])),
+  colors:Object.fromEntries(['bg','surface','soft','line','fg','muted','argile','argile-deep','btn','oasis-ink','creme','oasis','sable','nuit'].map(k=>[k,`rgb(var(--${k}) / <alpha-value>)`])),
   fontFamily:{display:['Marcellus','Times New Roman','serif'],sans:['Manrope','system-ui','-apple-system','Segoe UI','sans-serif'],ar:['Noto Naskh Arabic','Amiri','serif']}
 }}};
 </script>
 <style>
+/* Jetons: voir DESIGN-SYSTEM.md. --btn = fond des boutons (crème dessus, AA), --oasis-ink = vert en texte. */
 /* Concept: la peau en pleine lumière. Hero argile avec halo, bandes crème et oasis, produits flottants. Jetons: voir DESIGN_SYSTEM.md */
 :root{
   --bg:247 242 231;--surface:255 255 255;--soft:239 230 210;--line:226 216 196;--fg:42 23 16;--muted:105 86 75;
-  --argile:184 78 46;--argile-deep:155 63 35;--creme:240 235 216;--oasis:6 75 34;--sable:200 174 148;--nuit:30 20 16;
+  --argile:184 78 46;--argile-deep:155 63 35;--btn:155 63 35;--oasis-ink:6 75 34;--creme:240 235 216;--oasis:6 75 34;--sable:200 174 148;--nuit:30 20 16;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;--btn:168 66 38;--oasis-ink:143 201 152;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:23 16 12;--surface:35 24 19;--soft:42 30 23;--line:58 43 34;--fg:243 235 220;--muted:196 180 166;--argile-deep:214 112 80;--btn:168 66 38;--oasis-ink:143 201 152;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(max-width:1023px){html{scroll-padding-top:124px}}
 body{background:rgb(var(--bg));color:rgb(var(--fg));font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:rgb(var(--bg));z-index:60}
 .wrap{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -46,5 +48,8 @@ details[open] .plus{transform:rotate(45deg)}
 .pack svg{filter:drop-shadow(0 14px 14px rgba(40,15,5,.24));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .card-lift:hover .pack svg{transform:translateY(-8px) rotate(-2deg) scale(1.04)}
 input,select{font:inherit}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:rgb(var(--fg));color:rgb(var(--bg));padding:.7rem 1.1rem;border-radius:999px;font-weight:700}
+.skip:focus{left:12px}
+.navscroll{scrollbar-width:none}.navscroll::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{transform:none}html{scroll-behavior:auto}}
 </style>

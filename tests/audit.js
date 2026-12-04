@@ -26,7 +26,7 @@ function js(){
 (async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl']});
 for(const [n,w,h] of [['390',390,844],['1440',1440,900]]){
   const p=await b.newPage({viewport:{width:w,height:h}});await require('./route')(p);
-  await p.goto('file://'+process.cwd()+'/index.html');await p.waitForTimeout(2000);
+  await p.goto(process.env.NAYRA_URL||('file://'+process.cwd()+'/index.html'));await p.waitForTimeout(2000);
   await p.evaluate(()=>document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')));
   const o=await p.evaluate(js);
   console.log('==',n,'small',JSON.stringify(o.small.slice(0,8)),'\n tap',JSON.stringify(o.tap.slice(0,12)),'\n contrast',JSON.stringify(o.contrast.slice(0,12)),'\n headings',o.h.join(''),'unlabeled svg',o.imgs);
